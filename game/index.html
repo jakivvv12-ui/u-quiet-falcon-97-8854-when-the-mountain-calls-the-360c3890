@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — an ASCII roguelike</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0b0e14; color: #d7dce6;
+    font-family: "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace; }
+  #app { max-width: 1280px; margin: 0 auto; padding: 10px 14px 6px; }
+  header { border-bottom: 2px solid #3a4356; padding-bottom: 6px; margin-bottom: 8px; }
+  .title { font-size: 26px; font-weight: bold; letter-spacing: 3px; color: #f2c14e; }
+  .subtitle { font-size: 13px; color: #8b93a7; margin-top: 2px; }
+  main { display: flex; gap: 14px; align-items: flex-start; }
+  #map { margin: 0; font-size: 14px; line-height: 1.15; letter-spacing: 1px;
+    background: #10141d; border: 1px solid #2a3242; padding: 6px 8px; white-space: pre; }
+  #panel { flex: 1; min-width: 300px; font-size: 14px; line-height: 1.5; }
+  .panel-row { border-bottom: 1px solid #232a38; padding: 5px 0; }
+  .panel-row b { color: #f2c14e; }
+  .dim { color: #9aa3b5; }
+  .warn { color: #ff8a5c; font-weight: bold; }
+  .wall { color: #5b6478; }
+  .floor { color: #6e7687; }
+  .snow { color: #b9c4d6; }
+  .ice { color: #7fd4ff; }
+  .chasm { color: #000; background: #000; }
+  .bridge { color: #d8a35c; }
+  .forest { color: #5da85d; }
+  .rubble { color: #a8763e; }
+  .door { color: #e0b34e; }
+  .shrine { color: #ffd94d; font-weight: bold; }
+  .chest { color: #ffd94d; font-weight: bold; }
+  .den { color: #c96a6a; font-weight: bold; }
+  .player { color: #ffffff; background: #2e6b34; font-weight: bold; }
+  .foe { color: #ff6b6b; font-weight: bold; }
+  .beast { color: #ff3b3b; background: #3d0f0f; font-weight: bold; }
+  .item { color: #7fe0a8; font-weight: bold; }
+  .encounter { border: 2px solid #f2c14e; background: #171a12; padding: 8px 12px; margin-top: 10px; font-size: 14px; }
+  .enc-title { color: #f2c14e; font-weight: bold; font-size: 16px; }
+  .enc-sub { color: #b9c4d6; margin: 2px 0 6px; }
+  .choice { padding: 2px 0; }
+  .choice b { color: #f2c14e; }
+  .endbox { border: 2px solid #7fe0a8; background: #0f1a12; padding: 10px 12px; margin-top: 10px; }
+  .endbox.died { border-color: #ff6b6b; background: #1a0f0f; }
+  .end-title { font-size: 18px; font-weight: bold; color: #7fe0a8; }
+  .endbox.died .end-title { color: #ff6b6b; }
+  .end-cause { margin-top: 4px; }
+  .end-stats { margin-top: 4px; color: #b9c4d6; }
+  .end-hint { margin-top: 6px; color: #8b93a7; font-size: 13px; }
+  #log { margin-top: 10px; font-size: 13px; color: #9aa3b5; border-top: 1px solid #232a38; padding-top: 6px; min-height: 68px; }
+  footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    border-top: 1px solid #232a38; margin-top: 6px; padding-top: 6px; font-size: 12px; color: #8b93a7; }
+  .credits { color: #6e7687; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
